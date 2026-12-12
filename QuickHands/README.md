@@ -21,4 +21,4 @@ Requires [DCT ModKit](https://github.com/MajinBarx/DCTModKit) v0.1.0 or newer.
 3. Restart the game.
 
 Remove the folder, or add `-QuickHands` to `DCTMods\load_order.txt`, to turn the mod off.
-All changes live in memory only and are never written to your save.
+The changed values live in memory only and return to default without the mod. What you build or do with the mod stays in your save.
