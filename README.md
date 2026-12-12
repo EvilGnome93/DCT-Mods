@@ -34,6 +34,10 @@ The values of the five data mods were verified in game with DataCenter Tycoon (U
 The five data mods are plain JSON (`tweaks/*.json`): no code, and all values return to default when a mod is removed.
 What you built with a mod stays in your save, for example long cables or same-kind stacks. Edit the numbers to taste and press **Ctrl+F7** in game to reload them.
 
+## Community mods
+
+Made your own mods? The DCT Launcher can show them too. See [how to add your repo](CONTRIBUTING.md).
+
 ## Releases
 
 Tags follow `<ModId>-v<version>`, e.g. `LongerCables-v1.0.0`. Each release contains one zip with one mod folder.
