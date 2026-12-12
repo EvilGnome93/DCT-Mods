@@ -1,0 +1,15 @@
+{
+  "patches": [
+    {
+      // Placement check, "Only one of each kind per stack" (StackKindTaken):
+      // compares the kind of every part in the stack with the new part and
+      // rejects equal kinds. Removing the jump skips only this rule; the limit
+      // of three per stack, matching size and free space are still checked.
+      "name": "allow same kind in a stack",
+      "find": "48 8B 01 44 38 80 00 03 00 00 74 3A 48 83 C1 08 48 3B CA 75 EB 49 83 C1 08 4D 3B CB 75 C6",
+      "offset": 10,
+      "expect": "74 3A",
+      "replace": "90 90"
+    }
+  ]
+}

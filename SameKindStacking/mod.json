@@ -1,0 +1,9 @@
+{
+  "id": "SameKindStacking",
+  "name": "Same-Kind Stacking (experimental)",
+  "version": "0.1.0",
+  "author": "MajinBarx",
+  "description": "Distributors, junctions and repeaters of the same kind can be stacked. Changes game code in memory: needs approval in DCTMods/code_patches.txt. Back up your save first.",
+  "min_modkit": "0.2.0",
+  "multiplayer": "host_only"
+}

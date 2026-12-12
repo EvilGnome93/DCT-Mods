@@ -1,6 +1,6 @@
 # DCT Mods
 
-Small data mods for **DataCenter Tycoon**, built on [DCT ModKit](https://github.com/MajinBarx/DCTModKit).
+Small mods for **DataCenter Tycoon**, built on [DCT ModKit](https://github.com/MajinBarx/DCTModKit).
 Every mod has its own release, so you can pick only the ones you want.
 
 > Unofficial community project. Not affiliated with or endorsed by the developer of DataCenter Tycoon.
@@ -13,7 +13,16 @@ Every mod has its own release, so you can pick only the ones you want.
 | [LongReach](LongReach) | Interaction reach 4 m → 7 m, cable point reach 9 m → 15 m | [v1.0.0](https://github.com/MajinBarx/DCT-Mods/releases/tag/LongReach-v1.0.0) |
 | [BetterBots](BetterBots) | Bots carry 4 instead of 2 items and fly 50 % faster | [v1.0.0](https://github.com/MajinBarx/DCT-Mods/releases/tag/BetterBots-v1.0.0) |
 
-All values were verified in game with DataCenter Tycoon (UE 5.8), UE4SS v4.0.0 and DCT ModKit v0.1.0.
+**Experimental, changes game code in memory:**
+
+| Mod | What it does | Download |
+|---|---|---|
+| [SameKindStacking](SameKindStacking) | Stack distributors of the **same kind** (e.g. power strip on power strip) | [v0.1.0](https://github.com/MajinBarx/DCT-Mods/releases/tag/SameKindStacking-v0.1.0) |
+
+SameKindStacking needs DCT ModKit **v0.2.0**, your approval in `DCTMods\code_patches.txt` and a save backup. Read its
+[README](SameKindStacking) first.
+
+The values of the five data mods were verified in game with DataCenter Tycoon (UE 5.8), UE4SS v4.0.0 and DCT ModKit v0.1.0.
 
 ## Install
 
@@ -22,8 +31,8 @@ All values were verified in game with DataCenter Tycoon (UE 5.8), UE4SS v4.0.0 a
 3. Extract it into `DataCenter Tycoon\DCTMods\`, so that `DCTMods\<Mod>\mod.json` exists.
 4. Restart the game. `ue4ss\UE4SS.log` lists every loaded mod.
 
-The mods are plain JSON (`tweaks/*.json`): no code, nothing written to your save, and everything returns to
-default when a mod is removed. Edit the numbers to taste and press **Ctrl+F7** in game to reload them.
+The five data mods are plain JSON (`tweaks/*.json`): no code, and all values return to default when a mod is removed.
+What you built with a mod stays in your save, for example long cables or same-kind stacks. Edit the numbers to taste and press **Ctrl+F7** in game to reload them.
 
 ## Releases
 
