@@ -20,6 +20,29 @@ This needs a launcher version newer than 0.1.1.
 - Give the mod complete defaults in `DCT.config()`, because `config.json` may be missing.
 - A pre-release is shown as experimental, and only if there is no finished version.
 
+### Texts in more languages (optional)
+
+Your repo and releases can stay in English. To show players a description in their language, add two things.
+Launcher versions before 0.6.0 ignore them and show the English text.
+
+- **Get mods:** put a line with the language code anywhere below the first line of the release text:
+
+  ```
+  More cables per shelf.
+
+  DE: Mehr Kabel pro Regal.
+  ```
+
+- **My mods:** keep `description` in English and add `descriptions` to `mod.json`:
+
+  ```json
+  "description": "More cables per shelf.",
+  "descriptions": { "de": "Mehr Kabel pro Regal." }
+  ```
+
+Settings can have texts in several languages too, see
+[Settings for players](https://github.com/MajinBarx/DCTModKit#settings-for-players).
+
 ## 2. Add your repo
 
 Add an entry at the end of [sources.json](sources.json) and open a pull request:
