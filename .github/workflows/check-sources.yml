@@ -19,6 +19,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - run: python3 tools/check_sources.py
+          fetch-depth: 2
+      # A pull request is checked as a merge, so its first parent is the list before the change.
+      - run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            git show HEAD^1:sources.json > "$RUNNER_TEMP/before.json"
+            python3 tools/check_sources.py --base "$RUNNER_TEMP/before.json"
+          else
+            python3 tools/check_sources.py
+          fi
         env:
           GITHUB_TOKEN: ${{ github.token }}

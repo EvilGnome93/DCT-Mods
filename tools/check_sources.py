@@ -1,8 +1,10 @@
 """Checks sources.json and the newest release of every community mod listed there.
 
-Usage: python tools/check_sources.py [sources.json]
+Usage: python tools/check_sources.py [sources.json] [--base old-sources.json]
+With --base, entries and mods of the old list must still be there. Pull requests are checked this way.
 Set GITHUB_TOKEN to avoid GitHub's limit of 60 requests per hour. Mod code is only read, never run.
 """
+import argparse
 import hashlib
 import io
 import json
@@ -113,6 +115,30 @@ def check_zip(data, mod, version, author):
     return bad, look
 
 
+def check_kept(path, base):
+    """Other modders' entries must survive a pull request. Wanted removals are up to MajinBarx."""
+    def entries(file):
+        found = {}
+        for s in json.loads(Path(file).read_text(encoding="utf-8")):
+            if isinstance(s, dict) and isinstance(s.get("repo"), str) and isinstance(s.get("mods"), list):
+                found.setdefault(s["repo"].lower(), (s["repo"], s.get("author"), [m for m in s["mods"] if isinstance(m, str)]))
+        return found
+    try:
+        old, new = entries(base), entries(path)
+    except (OSError, ValueError, TypeError) as e:
+        errors.append(f"The list could not be compared with the one before. {e}")
+        return
+    for key, (repo, author, mods) in old.items():
+        if key not in new:
+            errors.append(f"The existing entry {repo} was removed. Please keep it and add yours below it.")
+            continue
+        have = {m.lower() for m in new[key][2]}
+        if gone := [m for m in mods if m.lower() not in have]:
+            errors.append(f"{repo}: existing mods were removed: {', '.join(gone)}. Please keep them.")
+        if new[key][1] != author:
+            errors.append(f"{repo}: the author was changed from {author} to {new[key][1]}.")
+
+
 def main(path):
     try:
         sources = json.loads(Path(path).read_text(encoding="utf-8"))
@@ -189,7 +215,13 @@ def check_mod(repo, releases, mod, author):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else ROOT / "sources.json")
+    args = argparse.ArgumentParser()
+    args.add_argument("sources", nargs="?", default=ROOT / "sources.json")
+    args.add_argument("--base")
+    args = args.parse_args()
+    main(args.sources)
+    if args.base:
+        check_kept(args.sources, args.base)
     out = ["## Community mods", ""]
     out += ["| Mod | Version | Repo | Result |", "|---|---|---|---|", *rows, ""] if rows else ["No community mods were checked.", ""]
     for title, items in (("Must be fixed", errors), ("For the review", notes)):

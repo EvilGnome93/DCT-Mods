@@ -45,10 +45,12 @@ Settings can have texts in several languages too, see
 
 ## 2. Add your repo
 
-Add an entry at the end of [sources.json](sources.json) and open a pull request:
+Add your entry **below the existing ones** in [sources.json](sources.json) and open a pull request. Don't change or remove
+entries of other modders, or their mods disappear from the launcher. Put a comma after the entry above yours:
 
 ```json
 [
+  { "repo": "someone-else/their-repo", "author": "someone-else", "mods": ["TheirMod"] },
   { "repo": "your-name/your-repo", "author": "your-name", "mods": ["CoolMod", "OtherMod"] }
 ]
 ```
@@ -60,10 +62,10 @@ To check the entry first, run `python tools/check_sources.py`. To see it in the 
 
 ## 3. What happens then
 
-An automatic check looks at your releases, and MajinBarx reviews the mods. After the merge they appear in the launcher
-as community mods with your name, usually within half an hour.
+An automatic check looks at your releases and makes sure that no existing entry was lost. Then MajinBarx reviews the
+mods. After the merge they appear in the launcher as community mods with your name, usually within half an hour.
 
-New versions appear on their own, without another pull request. A new mod needs a new entry. A project can be removed
+New versions appear on their own, without another pull request. To add another mod later, add its id to your entry. A project can be removed
 from the list at any time, for example if an update harms players. Removing it does not uninstall mods.
 
 Being on the list does not mean that every version was reviewed. The launcher tells players this before they install a
