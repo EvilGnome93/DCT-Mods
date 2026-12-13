@@ -1,3 +1,5 @@
 [
-  { "repo": "shinobiofgloom/datacenter-tycoon-mods", "author": "shinobiofgloom", "mods": ["SlaDiagnose", "CableManagement"] }
+  { "repo": "shinobiofgloom/datacenter-tycoon-mods", "author": "shinobiofgloom", "mods": ["SlaDiagnose", "CableManagement"] },
+  { "repo": "TheBeepBoop/DCT-Second-Floor", "author": "TheBeepBoop", "mods": ["DCT_SecondFloor"] },
+  { "repo": "TheBeepBoop/DCT-Infrastructure", "author": "TheBeepBoop", "mods": ["DCT_TVAndBotStation"] }
 ]
