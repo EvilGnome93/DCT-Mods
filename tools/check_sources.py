@@ -158,7 +158,7 @@ def main(path):
             errors.append(f'{repo}: only "repo", "author" and "mods" are allowed.')
         if not isinstance(author, str) or not 0 < len(author.strip()) <= 40:
             errors.append(f'{repo}: "author" must be a name with up to 40 characters.')
-        elif author.lower() == "majinbarx":
+        elif author.strip().lower() == "majinbarx" and repo.split("/")[0].lower() != "majinbarx":
             errors.append(f"{repo}: this author name is taken.")
         if repo.lower() in repos:
             errors.append(f"{repo} is listed twice.")
