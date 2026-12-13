@@ -1,9 +1,18 @@
 {
   "id": "SameKindStacking",
   "name": "Same-Kind Stacking (experimental)",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "MajinBarx",
-  "description": "Distributors, junctions and repeaters of the same kind can be stacked. Changes game code in memory: needs approval in DCTMods/code_patches.txt. Back up your save first.",
+  "description": "Distributors, junctions and repeaters of the same kind can be stacked, 3 to 6 parts high. Changes game code in memory: needs approval in DCTMods/code_patches.txt. Back up your save first.",
+  "descriptions": {
+    "de": "Verteiler, Abzweige und Repeater derselben Art lassen sich stapeln, 3 bis 6 Teile hoch. Ändert Spielcode im Speicher: braucht eine Erlaubnis in DCTMods/code_patches.txt. Vorher den Spielstand sichern."
+  },
   "min_modkit": "0.2.0",
-  "multiplayer": "host_only"
+  "multiplayer": "host_only",
+  "settings": [
+    { "key": "max_stack", "type": "number", "default": 3, "min": 3, "max": 6, "step": 1,
+      "label": { "en": "Parts per stack", "de": "Teile pro Stapel" },
+      "help": { "en": "How many parts can stand on top of each other. The game itself allows 3. Take higher stacks apart before you remove the mod.",
+                "de": "Wie viele Teile übereinander stehen dürfen. Das Spiel selbst erlaubt 3. Höhere Stapel abbauen, bevor du den Mod entfernst." } }
+  ]
 }

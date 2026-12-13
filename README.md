@@ -17,7 +17,7 @@ Every mod has its own release, so you can pick only the ones you want.
 
 | Mod | What it does | Download |
 |---|---|---|
-| [SameKindStacking](SameKindStacking) | Stack distributors of the **same kind** (e.g. power strip on power strip) | [v0.1.0](https://github.com/MajinBarx/DCT-Mods/releases/tag/SameKindStacking-v0.1.0) |
+| [SameKindStacking](SameKindStacking) | Stack distributors of the **same kind** (e.g. power strip on power strip), **3 to 6 parts** high | [v0.2.0](https://github.com/MajinBarx/DCT-Mods/releases/tag/SameKindStacking-v0.2.0) |
 
 SameKindStacking needs DCT ModKit **v0.2.0**, your approval in `DCTMods\code_patches.txt` and a save backup. Read its
 [README](SameKindStacking) first.
