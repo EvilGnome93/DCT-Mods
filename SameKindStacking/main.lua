@@ -6,9 +6,6 @@ local LIMIT = '("replace": "83 F8 0)(%d)(")'  -- the only patch that replaces "c
 local n = tonumber(DCT.config({ max_stack = 3 }).max_stack) or 3
 n = math.floor(math.max(3, math.min(6, n)))
 
--- Steam owns the files of a Workshop item, and changing them would void the player's approval.
-if DCT.mod.workshop_id then return end
-
 local f = io.open(FILE, "rb")
 local text = f and f:read("a")
 if f then f:close() end
