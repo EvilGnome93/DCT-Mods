@@ -17,6 +17,8 @@ This needs a launcher version newer than 0.1.1.
 - `mod.json` needs `id`, `name`, `version`, `author`, `description` and `min_modkit`. Id and version must match the tag.
 - "Pack as ZIP" in the launcher creates the file with the right name.
 - The ZIP must not contain programs, DLLs, game files or compiled Lua.
+- Helper scripts (`.ps1`, `.bat`, `.cmd`, `.js`, `.vbs`), e.g. to build or pack the mod, are only allowed in the folder
+  `CoolMod/tools/`. The launcher does not install this folder, and MajinBarx looks at every script before the review.
 - Give the mod complete defaults in `DCT.config()`, because `config.json` may be missing.
 - A pre-release is shown as experimental, and only if there is no finished version.
 
