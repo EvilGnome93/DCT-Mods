@@ -18,6 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_ZIP = 64 * 1024 * 1024
+# MajinBarx's own GitHub accounts. A repo keeps its name when it moves from one to the other.
+OWN_OWNERS = ("majinbarx", "modworksdct")
 MAX_UNPACKED = 256 * 1024 * 1024
 MAX_TEXT = 4 * 1024 * 1024
 # Not forbidden, but worth a look before a project is approved.
@@ -126,13 +128,19 @@ def check_zip(data, mod, version, author):
     return bad, look
 
 
+def same_repo(repo):
+    """One key for a repo, whichever of the own accounts holds it."""
+    owner, _, name = repo.lower().partition("/")
+    return (OWN_OWNERS[0] if owner in OWN_OWNERS else owner) + "/" + name
+
+
 def check_kept(path, base):
     """Other modders' entries must survive a pull request. Wanted removals are up to MajinBarx."""
     def entries(file):
         found = {}
         for s in json.loads(Path(file).read_text(encoding="utf-8")):
             if isinstance(s, dict) and isinstance(s.get("repo"), str) and isinstance(s.get("mods"), list):
-                found.setdefault(s["repo"].lower(), (s["repo"], s.get("author"), [m for m in s["mods"] if isinstance(m, str)]))
+                found.setdefault(same_repo(s["repo"]), (s["repo"], s.get("author"), [m for m in s["mods"] if isinstance(m, str)]))
         return found
     try:
         old, new = entries(base), entries(path)
@@ -169,11 +177,11 @@ def main(path):
             errors.append(f'{repo}: only "repo", "author" and "mods" are allowed.')
         if not isinstance(author, str) or not 0 < len(author.strip()) <= 40:
             errors.append(f'{repo}: "author" must be a name with up to 40 characters.')
-        elif author.strip().lower() == "majinbarx" and repo.split("/")[0].lower() != "majinbarx":
+        elif author.strip().lower() == "majinbarx" and repo.split("/")[0].lower() not in OWN_OWNERS:
             errors.append(f"{repo}: this author name is taken.")
-        if repo.lower() in repos:
+        if same_repo(repo) in repos:
             errors.append(f"{repo} is listed twice.")
-        repos.add(repo.lower())
+        repos.add(same_repo(repo))
         if not isinstance(mods, list) or not mods or not all(isinstance(m, str) and re.fullmatch(r"[A-Za-z0-9_-]+", m) for m in mods):
             errors.append(f'{repo}: "mods" must list at least one mod id.')
             continue

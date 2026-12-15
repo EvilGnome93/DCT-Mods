@@ -45,7 +45,7 @@ Launcher versions before 0.6.0 ignore them and show the English text.
   ```
 
 Settings can have texts in several languages too, see
-[Settings for players](https://github.com/MajinBarx/DCTModKit#settings-for-players).
+[Settings for players](https://github.com/ModworksDCT/DCTModKit#settings-for-players).
 
 ## 2. Add your repo
 

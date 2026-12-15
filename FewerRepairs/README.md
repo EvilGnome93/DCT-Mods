@@ -20,9 +20,9 @@ Breakdowns happen half as often. Every average interval between failures and eve
 
 ## Install
 
-Requires [DCT ModKit](https://github.com/MajinBarx/DCTModKit) v0.1.0 or newer.
+Requires [DCT ModKit](https://github.com/ModworksDCT/DCTModKit) v0.1.0 or newer.
 
-1. Download `FewerRepairs-v1.0.0.zip` from this mod's [release](https://github.com/MajinBarx/DCT-Mods/releases/tag/FewerRepairs-v1.0.0).
+1. Download `FewerRepairs-v1.0.0.zip` from this mod's [release](https://github.com/ModworksDCT/DCT-Mods/releases/tag/FewerRepairs-v1.0.0).
 2. Extract it into `DataCenter Tycoon\DCTMods\`, so that `DCTMods\FewerRepairs\mod.json` exists.
 3. Restart the game.
 

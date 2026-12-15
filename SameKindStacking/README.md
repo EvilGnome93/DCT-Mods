@@ -39,9 +39,9 @@ The build hint "Stack on a strip" may not appear for parts of the same kind. Pla
 
 ## Install
 
-Requires [DCT ModKit](https://github.com/MajinBarx/DCTModKit) **v0.2.0** or newer.
+Requires [DCT ModKit](https://github.com/ModworksDCT/DCTModKit) **v0.2.0** or newer.
 
-1. Download `SameKindStacking-v0.2.0.zip` from this mod's [release](https://github.com/MajinBarx/DCT-Mods/releases/tag/SameKindStacking-v0.2.0).
+1. Download `SameKindStacking-v0.2.0.zip` from this mod's [release](https://github.com/ModworksDCT/DCT-Mods/releases/tag/SameKindStacking-v0.2.0).
 2. Extract it into `DataCenter Tycoon\DCTMods\`, so that `DCTMods\SameKindStacking\mod.json` exists.
 3. Create the text file `DCTMods\code_patches.txt` if it does not exist, and add the line `SameKindStacking`.
 4. Restart the game and load your save. `ue4ss\UE4SS.log` should show

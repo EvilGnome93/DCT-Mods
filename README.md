@@ -1,23 +1,23 @@
 # DCT Mods
 
-Small mods for **DataCenter Tycoon**, built on [DCT ModKit](https://github.com/MajinBarx/DCTModKit).
+Small mods for **DataCenter Tycoon**, built on [DCT ModKit](https://github.com/ModworksDCT/DCTModKit).
 Every mod has its own release, so you can pick only the ones you want.
 
 > Unofficial community project. Not affiliated with or endorsed by the developer of DataCenter Tycoon.
 
 | Mod | What it does | Download |
 |---|---|---|
-| [LongerCables](LongerCables) | Maximum cable length 20 m → **50 m** | [v1.0.0](https://github.com/MajinBarx/DCT-Mods/releases/tag/LongerCables-v1.0.0) |
-| [FewerRepairs](FewerRepairs) | Breakdowns happen **half as often** | [v1.0.0](https://github.com/MajinBarx/DCT-Mods/releases/tag/FewerRepairs-v1.0.0) |
-| [QuickHands](QuickHands) | Hold-to-repair actions, selling and harness take **half the time** | [v1.0.0](https://github.com/MajinBarx/DCT-Mods/releases/tag/QuickHands-v1.0.0) |
-| [LongReach](LongReach) | Interaction reach 4 m → 7 m, cable point reach 9 m → 15 m | [v1.0.0](https://github.com/MajinBarx/DCT-Mods/releases/tag/LongReach-v1.0.0) |
-| [BetterBots](BetterBots) | Bots carry 4 instead of 2 items and fly 50 % faster | [v1.0.0](https://github.com/MajinBarx/DCT-Mods/releases/tag/BetterBots-v1.0.0) |
+| [LongerCables](LongerCables) | Maximum cable length 20 m → **50 m** | [v1.0.0](https://github.com/ModworksDCT/DCT-Mods/releases/tag/LongerCables-v1.0.0) |
+| [FewerRepairs](FewerRepairs) | Breakdowns happen **half as often** | [v1.0.0](https://github.com/ModworksDCT/DCT-Mods/releases/tag/FewerRepairs-v1.0.0) |
+| [QuickHands](QuickHands) | Hold-to-repair actions, selling and harness take **half the time** | [v1.0.0](https://github.com/ModworksDCT/DCT-Mods/releases/tag/QuickHands-v1.0.0) |
+| [LongReach](LongReach) | Interaction reach 4 m → 7 m, cable point reach 9 m → 15 m | [v1.0.0](https://github.com/ModworksDCT/DCT-Mods/releases/tag/LongReach-v1.0.0) |
+| [BetterBots](BetterBots) | Bots carry 4 instead of 2 items and fly 50 % faster | [v1.0.0](https://github.com/ModworksDCT/DCT-Mods/releases/tag/BetterBots-v1.0.0) |
 
 **Experimental, changes game code in memory:**
 
 | Mod | What it does | Download |
 |---|---|---|
-| [SameKindStacking](SameKindStacking) | Stack distributors of the **same kind** (e.g. power strip on power strip), **3 to 6 parts** high | [v0.2.0](https://github.com/MajinBarx/DCT-Mods/releases/tag/SameKindStacking-v0.2.0) |
+| [SameKindStacking](SameKindStacking) | Stack distributors of the **same kind** (e.g. power strip on power strip), **3 to 6 parts** high | [v0.2.0](https://github.com/ModworksDCT/DCT-Mods/releases/tag/SameKindStacking-v0.2.0) |
 
 SameKindStacking needs DCT ModKit **v0.2.0**, your approval in `DCTMods\code_patches.txt` and a save backup. Read its
 [README](SameKindStacking) first.
@@ -26,7 +26,7 @@ The values of the five data mods were verified in game with DataCenter Tycoon (U
 
 ## Install
 
-1. Install [DCT ModKit](https://github.com/MajinBarx/DCTModKit#installation) (includes UE4SS setup).
+1. Install [DCT ModKit](https://github.com/ModworksDCT/DCTModKit#installation) (includes UE4SS setup).
 2. Download the zip of each mod you want from its release.
 3. Extract it into `DataCenter Tycoon\DCTMods\`, so that `DCTMods\<Mod>\mod.json` exists.
 4. Restart the game. `ue4ss\UE4SS.log` lists every loaded mod.
