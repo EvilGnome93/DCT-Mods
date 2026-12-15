@@ -4,5 +4,6 @@
   { "repo": "TheBeepBoop/DCT-Infrastructure", "author": "TheBeepBoop", "mods": ["DCT_TVAndBotStation"] },
   { "repo": "MajinBarx/DCT-OutdoorArea", "author": "MajinBarx", "mods": ["OutdoorArea"] },
   { "repo": "jcodog/dct-cdu-check", "author": "JCoNet LTD", "mods": ["CduCheck"] },
-  { "repo": "jcodog/dct-ai-platform", "author": "JCoNet LTD", "mods": ["PlatformProbe"] }
+  { "repo": "jcodog/dct-ai-platform", "author": "JCoNet LTD", "mods": ["PlatformProbe"] },
+  { "repo": "Oxren/DCT-MultiMove", "author": "Oxren", "mods": ["MultiMove"] }
 ]
