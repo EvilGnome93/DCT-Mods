@@ -23,7 +23,10 @@ MAX_TEXT = 4 * 1024 * 1024
 # Not forbidden, but worth a look before a project is approved.
 LOOK = re.compile(r"os\.(?:execute|remove|rename|getenv)|io\.popen|package\.loadlib|loadstring|\bload\s*\(|"
                   r"require\W{0,4}socket|https?://|string\.dump|\\x[0-9a-fA-F]{2}\\x")
-BINARY = (".dll", ".exe", ".bat", ".cmd", ".ps1", ".vbs", ".js", ".msi", ".scr", ".lnk", ".com", ".pak")
+PROGRAMS = (".dll", ".exe", ".msi", ".scr", ".lnk", ".com", ".pak")
+# Scripts. <mod>/tools/: helpers to build or pack the mod; the launcher does not install this folder.
+# <mod>/scripts/: installed, the mod may start them in game. Both are listed for the review, everywhere else they are refused.
+SCRIPTS = (".bat", ".cmd", ".ps1", ".vbs", ".js")
 
 errors, notes, rows = [], [], []
 
@@ -99,8 +102,16 @@ def check_zip(data, mod, version, author):
         if any(n.endswith(".lua") for n in names):
             look.append("runs Lua code")
         for i in files:
-            if i.filename.lower().endswith(BINARY):
+            name = i.filename.lower()
+            if name.endswith(PROGRAMS):
                 bad.append(f"contains a program or game file: {i.filename}")
+            elif name.endswith(SCRIPTS):
+                if name.startswith(f"{mod.lower()}/tools/"):
+                    look.append(f"has a helper script, look at it: {i.filename}")
+                elif name.startswith(f"{mod.lower()}/scripts/"):
+                    look.append(f"has a script that can run on the player's PC, read all of it: {i.filename}")
+                else:
+                    bad.append(f"contains a script outside {mod}/tools/ and {mod}/scripts/: {i.filename}")
             elif i.filename.lower().endswith(".lua"):
                 if i.file_size > MAX_TEXT:
                     bad.append(f"contains a very large Lua file: {i.filename}")
