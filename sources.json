@@ -7,5 +7,6 @@
   { "repo": "jcodog/dct-cdu-check", "author": "JCoNet LTD", "mods": ["CduCheck"] },
   { "repo": "jcodog/dct-ai-platform", "author": "JCoNet LTD", "mods": ["PlatformProbe"] },
   { "repo": "Oxren/DCT-MultiMove", "author": "Oxren", "mods": ["MultiMove"] },
-  { "repo": "EvilGnome93/DCT-PosterMod", "author": "EvilGnome93", "mods": ["PosterMod"] }
+  { "repo": "EvilGnome93/DCT-PosterMod", "author": "EvilGnome93", "mods": ["PosterMod"] },
+  { "repo": "EvilGnome93/DCT-WallShelfFix", "author": "EvilGnome93", "mods": ["WallShelfFix"] }
 ]
