@@ -7,7 +7,7 @@ only one of each kind per stack. Stacks can be **3 to 6 parts** high. The defaul
 
 ## Setting: parts per stack
 
-- **DCT Launcher:** open the settings of this mod and move the slider "Parts per stack" (3 to 6).
+- **ModRack Launcher:** open the settings of this mod and move the slider "Parts per stack" (3 to 6).
 - **By hand:** create `DCTMods\SameKindStacking\config.json` with `{ "max_stack": 5 }`.
 
 Restart the game afterwards. At game start the mod writes the value into its own `patches\stacking.json`.
@@ -48,7 +48,7 @@ Requires [DCT ModKit](https://github.com/ModworksDCT/DCTModKit) **v0.2.0** or ne
    `code patch [SameKindStacking] allow same kind in a stack: patched 2 bytes`
    and seven more lines like it.
 
-**Updating from 0.1.0:** the DCT Launcher asks for your approval again, because the code patches changed.
+**Updating from 0.1.0:** the ModRack Launcher asks for your approval again, because the code patches changed.
 
 If the log says the pattern was not found, your game version is different and the mod does nothing.
 To turn the mod off, remove the line from `code_patches.txt` and restart.

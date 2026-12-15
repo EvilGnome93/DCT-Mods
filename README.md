@@ -36,7 +36,7 @@ What you built with a mod stays in your save, for example long cables or same-ki
 
 ## Community mods
 
-Made your own mods? The DCT Launcher can show them too. See [how to add your repo](CONTRIBUTING.md).
+Made your own mods? The ModRack Launcher can show them too. See [how to add your repo](CONTRIBUTING.md).
 
 ## Releases
 

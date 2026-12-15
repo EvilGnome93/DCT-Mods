@@ -1,6 +1,6 @@
-# Add your mods to the DCT Launcher
+# Add your mods to the ModRack Launcher
 
-The [DCT Launcher](https://github.com/MajinBarx/DCT-Launcher) shows mods from this repo and from the community projects
+The [ModRack Launcher](https://github.com/ModworksDCT/DCT-Launcher) shows mods from this repo and from the community projects
 in [sources.json](sources.json). Your mods stay in your own repo, and you publish new versions yourself.
 
 This needs a launcher version newer than 0.1.1.
@@ -62,7 +62,7 @@ entries of other modders, or their mods disappear from the launcher. Put a comma
 Every mod id can exist only once. The launcher shows only the ids in this list.
 
 To check the entry first, run `python tools/check_sources.py`. To see it in the launcher, start it with
-`DCT-Launcher.exe --sources <path to your sources.json>`.
+`ModRack-Launcher.exe --sources <path to your sources.json>`.
 
 ## 3. What happens then
 
