@@ -11,5 +11,6 @@
   { "repo": "EvilGnome93/DCT-WallShelfFix", "author": "EvilGnome93", "mods": ["WallShelfFix"] },
   { "repo": "p0st21/DCT-TheOffice", "author": "p0st21", "mods": ["TheOffice"] },
   { "repo": "bartek1978/DCT-Mods-CosCosCos", "author": "CosCosCos", "mods": ["BuildLimit", "DistributorGroups", "HardMode"] },
-  { "repo": "EvilGnome93/DCT-CeilingShelf", "author": "EvilGnome93", "mods": ["CeilingShelf"] }
+  { "repo": "EvilGnome93/DCT-CeilingShelf", "author": "EvilGnome93", "mods": ["CeilingShelf"] },
+  { "repo": "Oxren/DCT-BetterTransformers", "author": "Oxren", "mods": ["BetterTransformers"] }
 ]
