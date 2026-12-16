@@ -1,9 +1,31 @@
 {
   "id": "LongerCables",
-  "name": "Longer Cables (50 m)",
-  "version": "1.0.0",
+  "name": "Longer Cables",
+  "version": "1.1.0",
   "author": "MajinBarx",
-  "description": "Raises the maximum cable length from 20 m to 50 m.",
+  "description": "Raises the maximum cable length from 20 m to 50 m. You can choose 20 to 100 m.",
   "min_modkit": "0.1.0",
-  "multiplayer": "host_only"
+  "multiplayer": "host_only",
+  "descriptions": {
+    "de": "Erhöht die maximale Kabellänge von 20 m auf 50 m. Wählbar sind 20 bis 100 m."
+  },
+  "settings": [
+    {
+      "key": "max_length",
+      "type": "number",
+      "default": 50,
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "m",
+      "label": {
+        "en": "Maximum cable length",
+        "de": "Maximale Kabellänge"
+      },
+      "help": {
+        "en": "The game itself allows 20 m. Tested in game up to 100 m. Takes effect at the next game start.",
+        "de": "Das Spiel selbst erlaubt 20 m. Im Spiel getestet bis 100 m. Wirkt ab dem nächsten Spielstart."
+      }
+    }
+  ]
 }
