@@ -51,9 +51,9 @@ jobs:
               return core.setFailed(`Pull request #${number} does not match the checked commit ${run.head_sha}.`);
             }
 
-            // Changes outside sources.json mean the report may come from changed code, so no "ready" label then.
+            // Changes to the check or the workflows mean the report may come from changed code, so no "ready" label then.
             const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: number, per_page: 100 });
-            const other = files.map(f => f.filename).filter(f => f !== 'sources.json');
+            const other = files.map(f => f.filename).filter(f => f.startsWith('tools/') || f.startsWith('.github/'));
 
             let report = '_The check left no report._';
             try { report = fs.readFileSync(path.join(dir, 'report.md'), 'utf8'); } catch (e) {}
@@ -64,7 +64,7 @@ jobs:
             const lines = [MARK, `**Automatic check** of ${run.head_sha.slice(0, 7)}: **${run.conclusion}** ([log](${run.html_url}))`, ''];
             if (other.length) {
               lines.push('> [!WARNING]',
-                '> This pull request also changes files other than sources.json, so the report below may come from its own code.',
+                '> This pull request changes the check or the workflows, so the report below may come from its own code.',
                 `> A moderator checks these files by hand: ${other.slice(0, 20).map(safe).join(', ')}${other.length > 20 ? ' and more' : ''}`, '');
             }
             lines.push(report, '', '---', '_A moderator still reviews every new project before it is merged._');
