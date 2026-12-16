@@ -1,8 +1,8 @@
 name: Check community mods
 
 on:
+  # Every pull request, so the required check always reports, also when only a README changes.
   pull_request:
-    paths: [sources.json, tools/check_sources.py, .github/workflows/check-sources.yml]
   # New versions appear in the launcher without a pull request, so look at them regularly.
   schedule:
     - cron: "17 6 * * *"
@@ -13,6 +13,8 @@ permissions:
 
 jobs:
   check:
+    # This name is the required status check on main.
+    name: Check community mods
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -24,9 +26,23 @@ jobs:
       - run: |
           if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
             git show HEAD^1:sources.json > "$RUNNER_TEMP/before.json"
-            python3 tools/check_sources.py --base "$RUNNER_TEMP/before.json"
+            python3 tools/check_sources.py --base "$RUNNER_TEMP/before.json" --report "$RUNNER_TEMP/report/report.md"
           else
             python3 tools/check_sources.py
           fi
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      # The workflow "Post check report" comments on the pull request with this. It checks the number itself.
+      - if: always() && github.event_name == 'pull_request'
+        run: |
+          mkdir -p "$RUNNER_TEMP/report"
+          printf '{"pr": %d}\n' "$PR_NUMBER" > "$RUNNER_TEMP/report/meta.json"
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+      - if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pr-report
+          path: ${{ runner.temp }}/report/
+          retention-days: 7
+          if-no-files-found: error

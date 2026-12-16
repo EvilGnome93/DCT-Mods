@@ -1,7 +1,8 @@
 """Checks sources.json and the newest release of every community mod listed there.
 
-Usage: python tools/check_sources.py [sources.json] [--base old-sources.json]
+Usage: python tools/check_sources.py [sources.json] [--base old-sources.json] [--report report.md]
 With --base, entries and mods of the old list must still be there. Pull requests are checked this way.
+With --report, the result is also written as Markdown, with details of every new or changed entry.
 Set GITHUB_TOKEN to avoid GitHub's limit of 60 requests per hour. Mod code is only read, never run.
 """
 import argparse
@@ -33,11 +34,19 @@ PROGRAMS = (".exe", ".msi", ".scr", ".lnk", ".com", ".pak")
 SCRIPTS = (".bat", ".cmd", ".ps1", ".vbs", ".js")
 
 errors, notes, rows = [], [], []
+# Details of every checked mod for the review report, keyed by (same_repo(repo), mod id in lower case).
+checked = {}
+MAX_LISTED = 200
 
 
 def plain(text):
     """Text from other projects, made harmless for the report and for GitHub's log commands."""
     return re.sub(r"[^\w .,:;/+()#=\x22'-]", "?", str(text))[:200]
+
+
+def code(text):
+    """Text from other projects as inline code: no links, no mentions, no Markdown. plain() removes backticks."""
+    return "`" + plain(text) + "`"
 
 
 def lax(text):
@@ -73,11 +82,15 @@ def version_tuple(text):
     return tuple(int(x) for x in m[1].split(".")) if m else (0,)
 
 
-def check_zip(data, mod, version, author):
-    """Returns (problems, remarks) for one mod ZIP."""
+def check_zip(data, mod, version, author, detail=None):
+    """Returns (problems, remarks) for one mod ZIP. Fills detail with its files, DLLs, scripts and code to look at."""
     bad, look = [], []
+    detail = {} if detail is None else detail
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         files = [i for i in z.infolist() if not i.is_dir()]
+        detail["files"] = [i.filename for i in files]
+        for key in ("dlls", "tools", "scripts", "hits"):
+            detail[key] = []
         if sum(i.file_size for i in files) > MAX_UNPACKED:
             return ["is too large when unpacked"], look
         for i in files:
@@ -117,6 +130,7 @@ def check_zip(data, mod, version, author):
         for i in files:
             name = i.filename.lower()
             if name.endswith(".dll"):
+                detail["dlls"].append(i.filename)
                 if name.isascii() and re.fullmatch(re.escape(mod.lower()) + r"/dll/[^/\s]+\.dll", name):
                     look.append(f"has a DLL, check its source code in the repo and that the release was built from it: {i.filename}")
                 else:
@@ -126,8 +140,10 @@ def check_zip(data, mod, version, author):
             elif name.endswith(SCRIPTS):
                 if name.startswith(f"{mod.lower()}/tools/"):
                     look.append(f"has a helper script, look at it: {i.filename}")
+                    detail["tools"].append(i.filename)
                 elif name.startswith(f"{mod.lower()}/scripts/"):
                     look.append(f"has a script that can run on the player's PC, read all of it: {i.filename}")
+                    detail["scripts"].append(i.filename)
                 else:
                     bad.append(f"contains a script outside {mod}/tools/ and {mod}/scripts/: {i.filename}")
             elif i.filename.lower().endswith(".lua"):
@@ -141,6 +157,7 @@ def check_zip(data, mod, version, author):
                 for n, line in enumerate(code.decode("utf-8", "replace").split("\n"), 1):
                     if hit := LOOK.search(line):
                         look.append(f"look at {i.filename} line {n}: {hit[0]}")
+                        detail["hits"].append((i.filename, n, hit[0], line.strip()))
     return bad, look
 
 
@@ -150,14 +167,26 @@ def same_repo(repo):
     return (OWN_OWNERS[0] if owner in OWN_OWNERS else owner) + "/" + name
 
 
+def entries(file):
+    """Entries of a sources.json by repo key: (repo, author, mods)."""
+    found = {}
+    for s in json.loads(Path(file).read_text(encoding="utf-8")):
+        if isinstance(s, dict) and isinstance(s.get("repo"), str) and isinstance(s.get("mods"), list):
+            found.setdefault(same_repo(s["repo"]), (s["repo"], s.get("author"), [m for m in s["mods"] if isinstance(m, str)]))
+    return found
+
+
+def changed_entries(path, base):
+    """Repo keys that are new in the list or whose author or mods changed."""
+    try:
+        old, new = entries(base), entries(path)
+    except (OSError, ValueError, TypeError):
+        return set()
+    return {k for k, v in new.items() if k not in old or old[k][1:] != v[1:] or old[k][0] != v[0]}
+
+
 def check_kept(path, base):
     """Other modders' entries must survive a pull request. Wanted removals are up to MajinBarx."""
-    def entries(file):
-        found = {}
-        for s in json.loads(Path(file).read_text(encoding="utf-8")):
-            if isinstance(s, dict) and isinstance(s.get("repo"), str) and isinstance(s.get("mods"), list):
-                found.setdefault(same_repo(s["repo"]), (s["repo"], s.get("author"), [m for m in s["mods"] if isinstance(m, str)]))
-        return found
     try:
         old, new = entries(base), entries(path)
     except (OSError, ValueError, TypeError) as e:
@@ -230,6 +259,8 @@ def check_mod(repo, releases, mod, author):
         return
     version, release = found
     name = f"{mod}-v{version}.zip"
+    detail = checked.setdefault((same_repo(repo), mod.lower()), {"repo": repo, "mod": mod})
+    detail.update(tag=release["tag_name"], prerelease=release["prerelease"], zip=name)
     asset = next((a for a in release["assets"] if a["name"] == name), None)
     if not asset:
         errors.append(f"{where}: the release {release['tag_name']} has no file {name}.")
@@ -241,18 +272,72 @@ def check_mod(repo, releases, mod, author):
         data = get(asset["browser_download_url"], MAX_ZIP)
         if hashlib.sha256(data).hexdigest() != asset["digest"][7:].lower():
             raise ValueError("does not match its checksum")
-        bad, look = check_zip(data, mod, version, author)
+        detail.update(size=len(data), sha256=asset["digest"][7:].lower())
+        bad, look = check_zip(data, mod, version, author, detail)
     except (OSError, ValueError, zipfile.BadZipFile, RuntimeError, NotImplementedError) as e:
         bad, look = [f"can't be checked: {e}"], []
+    detail["problems"] = bad
     errors.extend(f"{where}: {name} {b}." for b in bad)
     notes.extend(f"{where}: {x}." for x in look)
     rows.append(f"| {plain(mod)} | {version} | {plain(repo)} | {'problems' if bad else 'ok'} |")
+
+
+def listing(title, items):
+    if not items:
+        return [f"- {title}: none"]
+    shown = [f"  - {code(x)}" for x in items[:MAX_LISTED]]
+    more = [f"  - and {len(items) - MAX_LISTED} more"] if len(items) > MAX_LISTED else []
+    return [f"- {title} ({len(items)}):", *shown, *more]
+
+
+def review_section(changed):
+    """Details of the new or changed entries, for the pull request comment."""
+    out = ["## New or changed entries", ""]
+    if not changed:
+        return out + ["No entry was added or changed.", ""]
+    for key in sorted(changed):
+        mods = [d for (k, _), d in sorted(checked.items()) if k == key]
+        if not mods:
+            out += [f"### {code(key)}", "", "No mod of this entry could be checked, see above.", ""]
+            continue
+        for d in mods:
+            out += [f"### {code(d['repo'])}: {code(d['mod'])}", ""]
+            if "tag" not in d:
+                out += ["No release found.", ""]
+                continue
+            # Repo and tag passed strict patterns above, so the link is safe to build.
+            link = f"https://github.com/{d['repo']}/releases/tag/{d['tag']}"
+            kind = "pre-release" if d.get("prerelease") else "release"
+            out.append(f"- {kind.capitalize()}: [{d['tag']}]({link})")
+            if "sha256" in d:
+                out.append(f"- File: {code(d['zip'])}, {d['size'] // 1024} KB, sha256 {code(d['sha256'])}")
+            if d.get("problems"):
+                out += listing("**Problems**", d["problems"])
+            out += listing("DLLs (source code must be in the repo)", d.get("dlls", []))
+            out += listing("Helper scripts in tools/ (not installed)", d.get("tools", []))
+            out += listing("Scripts in scripts/ (installed, can run on the player's PC)", d.get("scripts", []))
+            hits = d.get("hits", [])
+            if hits:
+                out += ["", f"Code to look at ({len(hits)}):", "", "| File | Line | Match | Code |", "|---|---|---|---|"]
+                out += [f"| {code(f)} | {n} | {code(h)} | {code(c[:120])} |" for f, n, h, c in hits[:MAX_LISTED]]
+                if len(hits) > MAX_LISTED:
+                    out.append(f"\nand {len(hits) - MAX_LISTED} more")
+            else:
+                out.append("- Code to look at: none")
+            files = d.get("files", [])
+            if files:
+                shown = "\n".join(plain(f) for f in files[:MAX_LISTED])
+                more = f"\nand {len(files) - MAX_LISTED} more" if len(files) > MAX_LISTED else ""
+                out += ["", f"<details><summary>All files ({len(files)})</summary>", "", "```text", shown + more, "```", "", "</details>"]
+            out.append("")
+    return out
 
 
 if __name__ == "__main__":
     args = argparse.ArgumentParser()
     args.add_argument("sources", nargs="?", default=ROOT / "sources.json")
     args.add_argument("--base")
+    args.add_argument("--report", help="also write the result as Markdown to this file")
     args = args.parse_args()
     main(args.sources)
     if args.base:
@@ -264,6 +349,11 @@ if __name__ == "__main__":
             out += [f"### {title}", "", *("- " + plain(i) for i in items), ""]
     report = "\n".join(out)
     print(report)
+    if args.report:
+        result = ["**Result:** " + (f"{len(errors)} problem(s) must be fixed." if errors else "no problems found."), ""]
+        extra = review_section(changed_entries(args.sources, args.base)) if args.base else []
+        Path(args.report).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.report).write_text("\n".join(result + out + extra), encoding="utf-8")
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(summary, "a", encoding="utf-8") as f:
             f.write(report)

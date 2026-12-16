@@ -1,0 +1,4 @@
+# The catalogue, its check and the workflows need a review by a moderator.
+/sources.json @ModworksDCT/moderators
+/tools/ @ModworksDCT/moderators
+/.github/ @ModworksDCT/moderators
