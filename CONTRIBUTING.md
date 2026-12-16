@@ -15,8 +15,10 @@ This needs a launcher version newer than 0.1.1.
 | File | `CoolMod-v1.0.0.zip` with the mod in the folder `CoolMod/` |
 
 - `mod.json` needs `id`, `name`, `version`, `author`, `description` and `min_modkit`. Id and version must match the tag.
-- "Pack as ZIP" in the launcher creates the file with the right name.
-- The ZIP must not contain programs, DLLs, game files or compiled Lua.
+- The ZIP must not contain programs, game files or compiled Lua.
+- DLLs are allowed directly in `CoolMod/dll/` (no subfolders), loaded with `DCT.dll("Name.dll")` from DCT ModKit 0.5.0 on.
+  Such a mod needs `"min_modkit": "0.5.0"` or higher. Put the source code of every DLL in your repo, because nobody can
+  read a DLL itself, and build the release from it. MajinBarx looks at the source code of every new DLL.
 - Scripts (`.ps1`, `.bat`, `.cmd`, `.js`, `.vbs`) are only allowed in two folders, and MajinBarx reads every one of them:
   - `CoolMod/tools/`: helpers to build or pack the mod. The launcher does not install this folder (since launcher 0.10.0).
   - `CoolMod/scripts/`: scripts that your mod starts while the game runs. The launcher installs them. Explain in the pull

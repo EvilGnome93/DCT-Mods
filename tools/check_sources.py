@@ -25,7 +25,9 @@ MAX_TEXT = 4 * 1024 * 1024
 # Not forbidden, but worth a look before a project is approved.
 LOOK = re.compile(r"os\.(?:execute|remove|rename|getenv)|io\.popen|package\.loadlib|loadstring|\bload\s*\(|"
                   r"require\W{0,4}socket|https?://|string\.dump|\\x[0-9a-fA-F]{2}\\x")
-PROGRAMS = (".dll", ".exe", ".msi", ".scr", ".lnk", ".com", ".pak")
+PROGRAMS = (".exe", ".msi", ".scr", ".lnk", ".com", ".pak")
+# DLLs: only directly in <mod>/dll/, loaded by DCT ModKit 0.5.0 and newer. Every one is listed for the review,
+# because nobody can read a DLL: its source code must be in the mod's repo.
 # Scripts. <mod>/tools/: helpers to build or pack the mod; the launcher does not install this folder.
 # <mod>/scripts/: installed, the mod may start them in game. Both are listed for the review, everywhere else they are refused.
 SCRIPTS = (".bat", ".cmd", ".ps1", ".vbs", ".js")
@@ -63,6 +65,12 @@ def newest(releases, mod):
         if m and not r["draft"]:
             found.append((not r["prerelease"], [int(x) for x in m[1].split(".")], m[1], r))
     return max(found, key=lambda x: x[:2])[2:] if found else None
+
+
+def version_tuple(text):
+    """'0.5.0' -> (0, 5, 0); anything unreadable counts as (0,)."""
+    m = re.fullmatch(r"\s*(\d+(?:\.\d+)*)\s*", text) if isinstance(text, str) else None
+    return tuple(int(x) for x in m[1].split(".")) if m else (0,)
 
 
 def check_zip(data, mod, version, author):
@@ -103,9 +111,17 @@ def check_zip(data, mod, version, author):
             look.append("changes game code (players must allow it)")
         if any(n.endswith(".lua") for n in names):
             look.append("runs Lua code")
+        dlls = [i.filename for i in files if i.filename.lower().endswith(".dll")]
+        if dlls and version_tuple(info.get("min_modkit")) < (0, 5, 0):
+            bad.append('has DLLs, so it needs "min_modkit": "0.5.0" or higher in mod.json')
         for i in files:
             name = i.filename.lower()
-            if name.endswith(PROGRAMS):
+            if name.endswith(".dll"):
+                if name.isascii() and re.fullmatch(re.escape(mod.lower()) + r"/dll/[^/\s]+\.dll", name):
+                    look.append(f"has a DLL, check its source code in the repo and that the release was built from it: {i.filename}")
+                else:
+                    bad.append(f"contains a DLL outside {mod}/dll/ (no subfolders, ASCII names only): {i.filename}")
+            elif name.endswith(PROGRAMS):
                 bad.append(f"contains a program or game file: {i.filename}")
             elif name.endswith(SCRIPTS):
                 if name.startswith(f"{mod.lower()}/tools/"):
