@@ -1,0 +1,42 @@
+name: Build release index
+
+# Writes index.json to the branch "index". The launcher loads it instead of asking GitHub's API once per project.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  push:
+    branches: [main]
+    paths: [sources.json, tools/build_index.py, .github/workflows/index.yml]
+  # Start it by hand to show a new release right away.
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: index
+
+jobs:
+  index:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 tools/build_index.py --out "$RUNNER_TEMP/index/index.json"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # Always a single commit without history, so the repo doesn't grow.
+      - run: |
+          cd "$RUNNER_TEMP/index"
+          git init -q -b index
+          git add index.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m 'Release index'
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" \
+            push -q --force "https://github.com/$GITHUB_REPOSITORY.git" index
+        env:
+          TOKEN: ${{ github.token }}
