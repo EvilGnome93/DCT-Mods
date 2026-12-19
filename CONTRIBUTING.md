@@ -26,6 +26,19 @@ This needs a launcher version newer than 0.1.1.
 - Give the mod complete defaults in `DCT.config()`, because `config.json` may be missing.
 - A pre-release is shown as experimental, and only if there is no finished version.
 
+### Does it work in co-op? (optional)
+
+Tell players whether your mod works in co-op. Launcher versions up to 1.0.2 don't show it yet.
+
+| State | Line in the release text | In `mod.json` |
+|---|---|---|
+| Works | `Co-op: working` | `"coop": "working"` |
+| Still being tested | `Co-op: testing` | `"coop": "testing"` |
+| Not supported | `Co-op: not supported` | `"coop": "not_supported"` |
+
+The line must stand alone, without more text. **Get mods** reads it from the release, **My mods** reads `mod.json`.
+You can also add the line to a release that is already out. Choose "working" only if you tested it with another player.
+
 ### Texts in more languages (optional)
 
 Your repo and releases can stay in English. To show players a description in their language, add two things.
