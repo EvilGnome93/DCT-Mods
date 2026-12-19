@@ -1,9 +1,13 @@
 name: Build release index
 
 # Writes index.json to the branch "index". The launcher loads it instead of asking GitHub's API once per project.
+#
+# GitHub starts scheduled runs hours late when it is busy, so every run starts the next one itself. The pause between
+# them is the wait timer of the environment "index-pause" (20 minutes), which uses no runner while it waits.
+# The schedule only starts the chain again if it ever breaks. To stop everything, disable this workflow.
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "23 * * * *"
   push:
     branches: [main]
     paths: [sources.json, tools/build_index.py, .github/workflows/index.yml]
@@ -12,17 +16,21 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: index
-
 jobs:
   index:
     if: github.ref == 'refs/heads/main'
+    # Only for this job: a run that waits for its next one must not hold up a newer run.
+    concurrency:
+      group: index
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      started: ${{ steps.clock.outputs.started }}
     permissions:
       contents: write
     steps:
+      - id: clock
+        run: echo "started=$(date +%s)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -40,3 +48,33 @@ jobs:
             push -q --force "https://github.com/$GITHUB_REPOSITORY.git" index
         env:
           TOKEN: ${{ github.token }}
+
+  next:
+    needs: index
+    # Also after a failed index, so one problem at GitHub doesn't end the chain.
+    if: always() && github.ref == 'refs/heads/main'
+    environment:
+      name: index-pause
+      deployment: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Start the next run
+        run: |
+          # Without the wait timer the runs would follow each other without a pause.
+          if [ $(( $(date +%s) - ${STARTED:-$(date +%s)} )) -lt 600 ]; then
+            echo "::error::Less than 10 minutes since this run began, so no new one is started. Does the environment index-pause have its wait timer?"
+            exit 1
+          fi
+          # Every run would start a chain of its own. Only the newest one goes on.
+          newest=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/index.yml/runs?branch=main&per_page=1" --jq '.workflow_runs[0].id')
+          if [ "$newest" != "$GITHUB_RUN_ID" ]; then
+            echo "Run $newest is newer and goes on instead."
+            exit 0
+          fi
+          gh workflow run index.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STARTED: ${{ needs.index.outputs.started }}
