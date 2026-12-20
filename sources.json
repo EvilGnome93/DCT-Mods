@@ -17,5 +17,6 @@
   { "repo": "EvilGnome93/DCT-OfficeCat", "author": "EvilGnome93", "mods": ["OfficeCat"] },
   { "repo": "rzrMC/BuildModePlus", "author": "users", "mods": ["BuildModePlus"] },
   { "repo": "vynox145/DCT-Blueprint-Codes", "author": "vynox145", "mods": ["BlueprintCodes"] },
-  { "repo": "p0st21/DCT-LimitRemover", "author": "p0st21", "mods": ["LimitRemover"] }
+  { "repo": "p0st21/DCT-LimitRemover", "author": "p0st21", "mods": ["LimitRemover"] },
+  { "repo": "EvilGnome93/DCT-FloorTiles", "author": "EvilGnome93", "mods": ["FloorTiles"] }
 ]
