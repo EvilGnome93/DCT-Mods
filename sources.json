@@ -15,5 +15,6 @@
   { "repo": "EvilGnome93/DCT-CeilingShelf", "author": "EvilGnome93", "mods": ["CeilingShelf"] },
   { "repo": "Oxren/DCT-BetterTransformers", "author": "Oxren", "mods": ["BetterTransformers"] },
   { "repo": "EvilGnome93/DCT-OfficeCat", "author": "EvilGnome93", "mods": ["OfficeCat"] },
-  { "repo": "rzrMC/BuildModePlus", "author": "users", "mods": ["BuildModePlus"] }
+  { "repo": "rzrMC/BuildModePlus", "author": "users", "mods": ["BuildModePlus"] },
+  { "repo": "vynox145/DCT-Blueprint-Codes", "author": "vynox145", "mods": ["BlueprintCodes"] }
 ]
