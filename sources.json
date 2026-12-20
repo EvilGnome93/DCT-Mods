@@ -1,14 +1,18 @@
 [
-  { "repo": "shinobiofgloom/datacenter-tycoon-mods", "author": "shinobiofgloom", "mods": ["SlaDiagnose", "CableManagement", "PowerStripPlus", "FastFeet"] },
+  { "repo": "shinobiofgloom/datacenter-tycoon-mods", "author": "shinobiofgloom", "mods": ["SlaDiagnose", "CableManagement", "PowerStripPlus", "FastFeet", "GlasfaserSchrank", "BigUPS", "AutoCounter"] },
   { "repo": "TheBeepBoop/DCT-Second-Floor", "author": "TheBeepBoop", "mods": ["DCT_SecondFloor"] },
   { "repo": "TheBeepBoop/DCT-Infrastructure", "author": "TheBeepBoop", "mods": ["DCT_TVAndBotStation"] },
   { "repo": "TheBeepBoop/DCT-Chat", "author": "TheBeepBoop", "mods": ["DCT_Chat"] },
-  { "repo": "ModworksDCT/DCT-OutdoorArea", "author": "MajinBarx", "mods": ["OutdoorArea"] },
+  { "repo": "TheBeepBoop/DCT-Network-Security", "author": "TheBeepBoop", "mods": ["DCT_NetSec"] },
+  { "repo": "ModworksDCT/DCT-AreaExtension", "author": "MajinBarx", "mods": ["AreaExtension"] },
   { "repo": "jcodog/dct-cdu-check", "author": "JCoNet LTD", "mods": ["CduCheck"] },
   { "repo": "jcodog/dct-ai-platform", "author": "JCoNet LTD", "mods": ["PlatformProbe"] },
   { "repo": "Oxren/DCT-MultiMove", "author": "Oxren", "mods": ["MultiMove"] },
   { "repo": "EvilGnome93/DCT-PosterMod", "author": "EvilGnome93", "mods": ["PosterMod"] },
   { "repo": "EvilGnome93/DCT-WallShelfFix", "author": "EvilGnome93", "mods": ["WallShelfFix"] },
   { "repo": "p0st21/DCT-TheOffice", "author": "p0st21", "mods": ["TheOffice"] },
-  { "repo": "bartek1978/DCT-Mods-CosCosCos", "author": "CosCosCos", "mods": ["BuildLimit", "DistributorGroups", "HardMode", "modUpgradeAll"] }
+  { "repo": "bartek1978/DCT-Mods-CosCosCos", "author": "CosCosCos", "mods": ["BuildLimit", "DistributorGroups", "HardMode", "modUpgradeAll"] },
+  { "repo": "EvilGnome93/DCT-CeilingShelf", "author": "EvilGnome93", "mods": ["CeilingShelf"] },
+  { "repo": "Oxren/DCT-BetterTransformers", "author": "Oxren", "mods": ["BetterTransformers"] },
+  { "repo": "EvilGnome93/DCT-OfficeCat", "author": "EvilGnome93", "mods": ["OfficeCat"] }
 ]
