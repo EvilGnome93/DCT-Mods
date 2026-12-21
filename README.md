@@ -44,4 +44,6 @@ Tags follow `<ModId>-v<version>`, e.g. `LongerCables-v1.0.0`. Each release conta
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+All rights reserved, see [LICENSE](LICENSE). Playing with the mods is free, uploading them again needs permission. Community
+mods have their own licenses. Versions before 21 December 2026 were published under the MIT License, which still applies
+to them.
