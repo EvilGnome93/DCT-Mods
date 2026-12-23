@@ -20,5 +20,6 @@
   { "repo": "p0st21/DCT-LimitRemover", "author": "p0st21", "mods": ["LimitRemover"] },
   { "repo": "EvilGnome93/DCT-FloorTiles", "author": "EvilGnome93", "mods": ["FloorTiles"] },
   { "repo": "Wuerfelcube/DCT-Wuerfelcube-Mods", "author": "Wuerfelcube", "mods": ["ServerFire", "ReactorMeltdown", "HackerAttack"] },
-  { "repo": "rzrMC/SupplyCart", "author": "users", "mods": ["SupplyCart"] }
+  { "repo": "rzrMC/SupplyCart", "author": "users", "mods": ["SupplyCart"] },
+  { "repo": "vynox145/DCT-MoreWalls", "author": "vynox145", "mods": ["MoreWalls"] }
 ]
